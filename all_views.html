@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tous les templates Blade — Smart Visual</title>
+  <style>
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:20px; color:#0f172a}
+    h1{font-size:20px}
+    h2{font-size:16px;margin-top:26px;color:#111827}
+    pre{background:#0b1220;color:#e6eef8;padding:16px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-wrap:break-word}
+    .path{font-family:monospace;background:#f1f5f9;padding:6px 10px;border-radius:6px;display:inline-block;margin-bottom:8px}
+    .meta{color:#475569;margin-bottom:10px}
+  </style>
+</head>
+<body>
+  <h1>Tous les templates Blade (source) — workspace/resources/views</h1>
+  <p class="meta">Généré automatiquement. Fichiers inclus: 8</p>
+
+  <section>
+    <h2>resources/views/welcome.blade.php</h2>
+    <div class="path">resources/views/welcome.blade.php</div>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="{{ str_replace('_', '-', app()-&gt;getLocale()) }}"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8"&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+
+        &lt;title&gt;{{ config('app.name', 'Laravel') }}&lt;/title&gt;
+
+        &lt;!-- Fonts --&gt;
+        &lt;link rel="preconnect" href="https://fonts.bunny.net"&gt;
+        &lt;link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" /&gt;
+
+        &lt;!-- Styles / Scripts --&gt;
+        @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
+            @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @else
+            &lt;style&gt;
+                /*! tailwindcss v4.0.7 | MIT License | https://tailwindcss.com */@layer theme{:root,:host{--font-sans:'Instrument Sans',ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-serif:ui-serif,Georgia,Cambria,"Times New Roman",Times,serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-red-50:oklch(.971 .013 17.38);--color-red-100:oklch(.936 .032 17.717);--color-red-200:oklch(.885 .062 18.334);--color-red-300:oklch(.808 .114 19.571);--color-red-400:oklch(.704 .191 22.216);--color-red-500:oklch(.637 .237 25.331);--color-red-600:oklch(.577 .245 27.325);--color-red-700:oklch(.505 .213 27.518);--color-red-800:oklch(.444 .177 26.899);--color-red-900:oklch(.396 .141 25.723);--color-red-950:oklch(.258 .092 26.042);--color-orange-50:oklch(.98 .016 73.684);--color-orange-100:oklch(.954 .038 75.164);--color-orange-200:oklch(.901 .076 70.697);--color-orange-300:oklch(.837 .128 66.29);--color-orange-400:oklch(.75 .183 55.934);--color-orange-500:oklch(.705 .213 47.604);--color-orange-600:oklch(.646 .222 41.116);--color-orange-700:oklch(.553 .195 38.402);--color-orange-800:oklch(.47 .157 37.304);--color-orange-900:oklch(.408 .123 38.172);--color-orange-950:oklch(.266 .079 36.259);--color-amber-50:oklch(.987 .022 95.277);--color-amber-100:oklch(.962 .059 95.617);--color-amber-200:oklch(.924 .12 95.746);--color-amber-300:oklch(.879 .169 91.605);--color-amber-400:oklch(.828 .189 84.429);--color-amber-500:oklch(.769 .188 70.08);--color-amber-600:oklch(.666 .179 58.318);--color-amber-700:oklch(.555 .163 48.998);--color-amber-800:oklch(.473 .137 46.201);--color-amber-900:oklch(.414 .112 45.904);--color-amber-950:oklch(.279 .077 45.635);--color-yellow-50:oklch(.987 .026 102.212);--color-yellow-100:oklch(.973 .071 103.193);--color-yellow-200:oklch(.945 .129 101.54);--color-yellow-300:oklch(.905 .182 98.111);--color-yellow-400:oklch(.852 .199 91.936);--color-yellow-500:oklch(.795 .184 86.047);--color-yellow-600:oklch(.681 .162 75.834);--color-yellow-700:oklch(.554 .135 66.442);--color-yellow-800:oklch(.476 .114 61.907);--color-yellow-900:oklch(.421 .095 57.708);--color-yellow-950:oklch(.286 .066 53.813);--color-lime-50:oklch(.986 .031 120.757);--color-lime-100:oklch(.967 .067 122.328);--color-lime-200:oklch(.938 .127 124.321);--color-lime-300:oklch(.897 .196 126.665);--color-lime-400:oklch(.841 .238 128.85);--color-lime-500:oklch(.768 .233 130.85);--color-lime-600:oklch(.648 .2 131.684);--color-lime-700:oklch(.532 .157 131.589);--color-lime-800:oklch(.453 .124 130.933);--color-lime-900:oklch(.405 .101 131.063);--color-lime-950:oklch(.274 .072 132.109);--color-green-50:oklch(.982 .018 155.826);--color-green-100:oklch(.962 .044 156.743);--color-green-200:oklch(.925 .084 155.995);--color-green-300:oklch(.871 .15 154.449);--color-green-400:oklch(.792 .209 151.711);--color-green-500:oklch(.723 .219 149.579);--color-green-600:oklch(.627 .194 149.214);--color-green-700:oklch(.527 .154 150.069);--color-green-800:oklch(.448 .119 151.328);--color-green-900:oklch(.393 .095 152.535);--color-green-950:oklch(.266 .065 152.934);--color-emerald-50:oklch(.979 .021 166.113);--color-emerald-100:oklch(.95 .052 163.051);--color-emerald-200:oklch(.905 .093 164.15);--color-emerald-300:oklch(.845 .143 164.978);--color-emerald-400:oklch(.765 .177 163.223);--color-emerald-500:oklch(.696 .17 162.48);--color-emerald-600:oklch(.596 .145 163.225);--color-emerald-700:oklch(.508 .118 165.612);--color-emerald-800:oklch(.432 .095 166.913);--color-emerald-900:oklch(.378 .077 168.94);--color-emerald-950:oklch(.262 .051 172.552);--color-teal-50:oklch(.984 .014 180.72);--color-teal-100:oklch(.953 .051 180.801);--color-teal-200:oklch(.91 .096 180.426);--color-teal-300:oklch(.855 .138 181.071);--color-teal-400:oklch(.777 .152 181.912);--color-teal-500:oklch(.704 .14 182.503);--color-teal-600:oklch(.6 .118 184.704);--color-teal-700:oklch(.511 .096 186.391);--color-teal-800:oklch(.437 .078 188.216);--color-teal-900:oklch(.386 .063 188.416);--color-teal-950:oklch(.277 .046 192.524);--color-cyan-50:oklch(.984 .019 200.873);--color-cyan-100:oklch(.956 .045 203.388);--color-cyan-200:oklch(.917 .08 205.041);--color-cyan-300:oklch(.865 .127 207.078);--color-cyan-400:oklch(.789 .154 211.53);--color-cyan-500:oklch(.715 .143 215.221);--color-cyan-600:oklch(.609 .126 221.723);--color-cyan-700:oklch(.52 .105 223.128);--color-cyan-800:oklch(.45 .085 224.283);--color-cyan-900:oklch(.398 .07 227.392);--color-cyan-950:oklch(.302 .056 229.695);--color-sky-50:oklch(.977 .013 236.62);--color-sky-100:oklch(.951 .026 236.824);--color-sky-200:oklch(.901 .058 230.902);--color-sky-300:oklch(.828 .111 230.318);--color-sky-400:oklch(.746 .16 232.661);--color-sky-500:oklch(.685 .169 237.323);--color-sky-600:oklch(.588 .158 241.966);--color-sky-700:oklch(.5 .134 242.749);--color-sky-800:oklch(.443 .11 240.79);--color-sky-900:oklch(.391 .09 240.876);--color-sky-950:oklch(.293 .066 243.157);--color-blue-50:oklch(.97 .014 254.604);--color-blue-100:oklch(.932 .032 255.585);--color-blue-200:oklch(.882 .059 254.128);--color-blue-300:oklch(.809 .105 251.813);--color-blue-400:oklch(.707 .165 254.624);--color-blue-500:oklch(.623 .214 259.815);--color-blue-600:oklch(.546 .245 262.881);--color-blue-700:oklch(.488 .243 264.376);--color-blue-800:oklch(.424 .199 265.638);--color-blue-900:oklch(.379 .146 265.522);--color-blue-950:oklch(.282 .091 267.935);--color-indigo-50:oklch(.962 .018 272.314);--color-indigo-100:oklch(.93 .034 272.788);--color-indigo-200:oklch(.87 .065 274.039);--color-indigo-300:oklch(.785 .115 274.713);--color-indigo-400:oklch(.673 .182 276.935);--color-indigo-500:oklch(.585 .233 277.117);--color-indigo-600:oklch(.511 .262 276.966);--color-indigo-700:oklch(.457 .24 277.023);--color-indigo-800:oklch(.398 .195 277.366);--color-indigo-900:oklch(.359 .144 278.697);--color-indigo-950:oklch(.257 .09 281.288);--color-violet-50:oklch(.969 .016 293.756);--color-violet-100:oklch(.943 .029 294.588);--color-violet-200:oklch(.894 .057 293.283);--color-violet-300:oklch(.811 .111 293.571);--color-violet-400:oklch(.702 .183 293.541);--color-violet-500:oklch(.606 .25 292.717);--color-violet-600:oklch(.541 .281 293.009);--color-violet-700:oklch(.491 .27 292.581);--color-violet-800:oklch(.432 .232 292.759);--color-violet-900:oklch(.38 .189 293.745);--color-violet-950:oklch(.283 .141 291.089);--color-purple-50:oklch(.977 .014 308.299);--color-purple-100:oklch(.946 .033 307.174);--color-purple-200:oklch(.902 .063 306.703);--color-purple-300:oklch(.827 .119 306.383);--color-purple-400:oklch(.714 .203 305.504);--color-purple-500:oklch(.627 .265 303.9);--color-purple-600:oklch(.558 .288 302.321);--color-purple-700:oklch(.496 .265 301.924);--color-purple-800:oklch(.438 .218 303.724);--color-purple-900:oklch(.381 .176 304.987);--color-purple-950:oklch(.291 .149 302.717);--color-fuchsia-50:oklch(.977 .017 320.058);--color-fuchsia-100:oklch(.952 .037 318.852);--color-fuchsia-200:oklch(.903 .076 319.62);--color-fuchsia-300:oklch(.833 .145 321.434);--color-fuchsia-400:oklch(.74 .238 322.16);--color-fuchsia-500:oklch(.667 .295 322.15);--color-fuchsia-600:oklch(.591 .293 322.896);--color-fuchsia-700:oklch(.518 .253 323.949);--color-fuchsia-800:oklch(.452 .211 324.591);--color-fuchsia-900:oklch(.401 .17 325.612);--color-fuchsia-950:oklch(.293 .136 325.661);--color-pink-50:oklch(.971 .014 343.198);--color-pink-100:oklch(.948 .028 342.258);--color-pink-200:oklch(.899 .061 343.231);--color-pink-300:oklch(.823 .12 346.018);--color-pink-400:oklch(.718 .202 349.761);--color-pink-500:oklch(.656 .241 354.308);--color-pink-600:oklch(.592 .249 .584);--color-pink-700:oklch(.525 .223 3.958);--color-pink-800:oklch(.459 .187 3.815);--color-pink-900:oklch(.408 .153 2.432);--color-pink-950:oklch(.284 .109 3.907);--color-rose-50:oklch(.969 .015 12.422);--color-rose-100:oklch(.941 .03 12.58);--color-rose-200:oklch(.892 .058 10.001);--color-rose-300:oklch(.81 .117 11.638);--color-rose-400:oklch(.712 .194 13.428);--color-rose-500:oklch(.645 .246 16.439);--color-rose-600:oklch(.586 .253 17.585);--color-rose-700:oklch(.514 .222 16.935);--color-rose-800:oklch(.455 .188 13.697);--color-rose-900:oklch(.41 .159 10.272);--color-rose-950:oklch(.271 .105 12.094);--color-slate-50:oklch(.984 .003 247.858);--color-slate-100:oklch(.968 .007 247.896);--color-slate-200:oklch(.929 .013 255.508);--color-slate-300:oklch(.869 .022 252.894);--color-slate-400:oklch(.704 .04 256.788);--color-slate-500:oklch(.554 .046 257.417);--color-slate-600:oklch(.446 .043 257.281);--color-slate-700:oklch(.372 .044 257.287);--color-slate-800:oklch(.279 .041 260.031);--color-slate-900:oklch(.208 .042 265.755);--color-slate-950:oklch(.129 .042 264.695);--color-gray-50:oklch(.985 .002 247.839);--color-gray-100:oklch(.967 .003 264.542);--color-gray-200:oklch(.928 .006 264.531);--color-gray-300:oklch(.872 .01 258.338);--color-gray-400:oklch(.707 .022 261.325);--color-gray-500:oklch(.551 .027 264.364);--color-gray-600:oklch(.446 .03 256.802);--color-gray-700:oklch(.373 .034 259.733);--color-gray-800:oklch(.278 .033 256.848);--color-gray-900:oklch(.21 .034 264.665);--color-gray-950:oklch(.13 .028 261.692);--color-zinc-50:oklch(.985 0 0);--color-zinc-100:oklch(.967 .001 286.375);--color-zinc-200:oklch(.92 .004 286.32);--color-zinc-300:oklch(.871 .006 286.286);--color-zinc-400:oklch(.705 .015 286.067);--color-zinc-500:oklch(.552 .016 285.938);--color-zinc-600:oklch(.442 .017 285.786);--color-zinc-700:oklch(.37 .013 285.805);--color-zinc-800:oklch(.274 .006 286.033);--color-zinc-900:oklch(.21 .006 285.885);--color-zinc-950:oklch(.141 .005 285.823);--color-neutral-50:oklch(.985 0 0);--color-neutral-100:oklch(.97 0 0);--color-neutral-200:oklch(.922 0 0);--color-neutral-300:oklch(.87 0 0);--color-neutral-400:oklch(.708 0 0);--color-neutral-500:oklch(.556 0 0);--color-neutral-600:oklch(.439 0 0);--color-neutral-700:oklch(.371 0 0);--color-neutral-800:oklch(.269 0 0);--color-neutral-900:oklch(.205 0 0);--color-neutral-950:oklch(.145 0 0);--color-stone-50:oklch(.985 .001 106.423);--color-stone-100:oklch(.97 .001 106.424);--color-stone-200:oklch(.923 .003 48.717);--color-stone-300:oklch(.869 .005 56.366);--color-stone-400:oklch(.709 .01 56.259);--color-stone-500:oklch(.553 .013 58.071);--color-stone-600:oklch(.444 .011 73.639);--color-stone-700:oklch(.374 .01 67.558);--color-stone-800:oklch(.268 .007 34.298);--color-stone-900:oklch(.216 .006 56.043);--color-stone-950:oklch(.147 .004 49.25);--color-black:#000;--color-white:#fff;--spacing:.25rem;--breakpoint-sm:40rem;--breakpoint-md:48rem;--breakpoint-lg:64rem;--breakpoint-xl:80rem;--breakpoint-2xl:96rem;--container-3xs:16rem;--container-2xs:18rem;--container-xs:20rem;--container-sm:24rem;--container-md:28rem;--container-lg:32rem;--container-xl:36rem;--container-2xl:42rem;--container-3xl:48rem;--container-4xl:56rem;--container-5xl:64rem;--container-6xl:72rem;--container-7xl:80rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-base:1rem;--text-base--line-height: 1.5 ;--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--text-3xl:1.875rem;--text-3xl--line-height: 1.2 ;--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5/2.25);--text-5xl:3rem;--text-5xl--line-height:1;--text-6xl:3.75rem;--text-6xl--line-height:1;--text-7xl:4.5rem;--text-7xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--text-9xl:8rem;--text-9xl--line-height:1;--font-weight-thin:100;--font-weight-extralight:200;--font-weight-light:300;--font-weight-normal:400;--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--font-weight-extrabold:800;--font-weight-black:900;--tracking-tighter:-.05em;--tracking-tight:-.025em;--tracking-normal:0em;--tracking-wide:.025em;--tracking-wider:.05em;--tracking-widest:.1em;--leading-tight:1.25;--leading-snug:1.375;--leading-normal:1.5;--leading-relaxed:1.625;--leading-loose:2;--font-weight-thin:100;--font-weight-extralight:200;--font-weight-light:300;--font-weight-normal:400;--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--font-weight-extrabold:800;--font-weight-black:900}
+            &lt;/style&gt;
+        @endif
+    &lt;/head&gt;
+    &lt;body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] flex p-6 lg:p-8 items-center lg:justify-center min-h-screen flex-col"&gt;
+        &lt;header class="w-full lg:max-w-4xl max-w-[335px] text-sm mb-6 not-has-[nav]:hidden"&gt;
+            @if (Route::has('login'))
+                &lt;nav class="flex items-center justify-end gap-4"&gt;
+                    @auth
+                        &lt;a
+                            href="{{ url('/dashboard') }}"
+                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal"
+                        &gt;
+                            Dashboard
+                        &lt;/a&gt;
+                    @else
+                        &lt;a
+                            href="{{ route('login') }}"
+                            class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] text-[#1b1b18] border border-transparent hover:border-[#19140035] dark:hover:border-[#3E3E3A] rounded-sm text-sm leading-normal"
+                        &gt;
+                            Log in
+                        &lt;/a&gt;
+
+                        @if (Route::has('register'))
+                            &lt;a
+                                href="{{ route('register') }}"
+                                class="inline-block px-5 py-1.5 dark:text-[#EDEDEC] border-[#19140035] hover:border-[#1915014a] border text-[#1b1b18] dark:border-[#3E3E3A] dark:hover:border-[#62605b] rounded-sm text-sm leading-normal"&gt;
+                                Register
+                            &lt;/a&gt;
+                        @endif
+                    @endauth
+                &lt;/nav&gt;
+            @endif
+        &lt;/header&gt;
+        &lt;div class="flex items-center justify-center w-full transition-opacity opacity-100 duration-750 lg:grow starting:opacity-0"&gt;
+            &lt;main class="flex max-w-[335px] w-full flex-col-reverse lg:max-w-4xl lg:flex-row"&gt;
+                &lt;div class="text-[13px] leading-[20px] flex-1 p-6 pb-12 lg:p-20 bg-white dark:bg-[#161615] dark:text-[#EDEDEC] shadow-[inset_0px_0px_0px_1px_rgba(26,26,0,0.16)] dark:shadow-[inset_0px_0px_0px_1px_#fffaed2d] rounded-bl-lg rounded-br-lg lg:rounded-tl-lg lg:rounded-br-none"&gt;
+                    &lt;h1 class="mb-1 font-medium"&gt;Let's get started&lt;/h1&gt;
+                    &lt;p class="mb-2 text-[#706f6c] dark:text-[#A1A09A]"&gt;Laravel has an incredibly rich ecosystem. &lt;br&gt;We suggest starting with the following.&lt;/p&gt;
+                    &lt;ul class="flex flex-col mb-4 lg:mb-6"&gt;
+                        &lt;li class="flex items-center gap-4 py-2 relative before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A] before:top-1/2 before:bottom-0 before:left-[0.4rem] before:absolute"&gt;
+                            &lt;span class="relative py-1 bg-white dark:bg-[#161615]"&gt;
+                                &lt;span class="flex items-center justify-center rounded-full bg-[#FDFDFC] dark:bg-[#161615] shadow-[0px_0px_1px_0px_rgba(0,0,0,0.03),0px_1px_2px_0px_rgba(0,0,0,0.06)] w-3.5 h-3.5 border dark:border-[#3E3E3A] border-[#e3e3e0]"&gt;
+                                    &lt;span class="rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A] w-1.5 h-1.5"&gt;&lt;/span&gt;
+                                &lt;/span&gt;
+                            &lt;/span&gt;
+                            &lt;span&gt;
+                                Read the
+                                &lt;a href="https://laravel.com/docs" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1"&gt;
+                                    &lt;span&gt;Documentation&lt;/span&gt;
+                                    &lt;svg
+                                        width="10"
+                                        height="11"
+                                        viewBox="0 0 10 11"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="w-2.5 h-2.5"
+                                    &gt;
+                                        &lt;path
+                                            d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
+                                            stroke="currentColor"
+                                            stroke-linecap="square"
+                                        /&gt;
+                                    &lt;/svg&gt;
+                                &lt;/a&gt;
+                            &lt;/span&gt;
+                        &lt;/li&gt;
+                        &lt;li class="flex items-center gap-4 py-2 relative before:border-l before:border-[#e3e3e0] dark:before:border-[#3E3E3A] before:bottom-1/2 before:top-0 before:left-[0.4rem] before:absolute"&gt;
+                            &lt;span class="relative py-1 bg-white dark:bg-[#161615]"&gt;
+                                &lt;span class="flex items-center justify-center rounded-full bg-[#FDFDFC] dark:bg-[#161615] shadow-[0px_0px_1px_0px_rgba(0,0,0,0.03),0px_1px_2px_0px_rgba(0,0,0,0.06)] w-3.5 h-3.5 border dark:border-[#3E3E3A] border-[#e3e3e0]"&gt;
+                                    &lt;span class="rounded-full bg-[#dbdbd7] dark:bg-[#3E3E3A] w-1.5 h-1.5"&gt;&lt;/span&gt;
+                                &lt;/span&gt;
+                            &lt;/span&gt;
+                            &lt;span&gt;
+                                Watch video tutorials at
+                                &lt;a href="https://laracasts.com" target="_blank" class="inline-flex items-center space-x-1 font-medium underline underline-offset-4 text-[#f53003] dark:text-[#FF4433] ml-1"&gt;
+                                    &lt;span&gt;Laracasts&lt;/span&gt;
+                                    &lt;svg
+                                        width="10"
+                                        height="11"
+                                        viewBox="0 0 10 11"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="w-2.5 h-2.5"
+                                    &gt;
+                                        &lt;path
+                                            d="M7.70833 6.95834V2.79167H3.54167M2.5 8L7.5 3.00001"
+                                            stroke="currentColor"
+                                            stroke-linecap="square"
+                                        /&gt;
+                                    &lt;/svg&gt;
+                                &lt;/a&gt;
+                            &lt;/span&gt;
+                        &lt;/li&gt;
+                    &lt;/ul&gt;
+                    &lt;ul class="flex gap-3 text-sm leading-normal"&gt;
+                        &lt;li&gt;
+                            &lt;a href="https://cloud.laravel.com" target="_blank" class="inline-block dark:bg-[#eeeeec] dark:border-[#eeeeec] dark:text-[#1C1C1A] dark:hover:bg-white dark:hover;border:white hover:bg:black hover:border:black px-5 py-1.5 bg-[#1b1b18] rounded-sm border border-black text-white text-sm leading-normal"&gt;
+                                Deploy now
+                            &lt;/a&gt;
+                        &lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/div&gt;
+            &lt;/main&gt;
+        &lt;/div&gt;
+
+        &lt;if (Route::has('login'))&gt;
+            &lt;div class="h-14.5 hidden lg:block"&gt;&lt;/div&gt;
+        &lt;/if&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  </section>
+
+  <section>
+    <h2>resources/views/visualiser/result.blade.php</h2>
+    <div class="path">resources/views/visualiser/result.blade.php</div>
+    <pre>@extends('layouts.app')
+
+@section('content')
+<style>
+  .sv-container{max-width:1100px;margin:0 auto;padding:24px}
+  .sv-title{font-size:26px;font-weight:900;margin:6px 0 10px}
+  .sv-sub{color:#6b7280;margin-bottom:18px;line-height:1.5}
+  .sv-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:980px){.sv-grid{grid-template-columns:1fr}}
+  .sv-card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.06);overflow:hidden}
+  .sv-card-h{padding:14px 16px;border-bottom:1px solid #f1f5f9;font-weight:900}
+  .sv-card-b{padding:16px}
+  .sv-img{width:100%;max-height:460px;object-fit:contain;border-radius:16px;border:1px solid #eef2f7;background:#fff}
+  .sv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .sv-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer;text-decoration:none}
+  .sv-btn-primary{background:#111827;color:#fff}
+  .sv-btn-ghost{background:#fff;border:1px solid #e5e7eb;color:#111827}
+  .sv-pill{display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:6px 10px;border-radius:999px;background:#f1f5f9;color:#111827;font-weight:800}
+</style>
+
+@php
+  // Produit: on préfère le cutout si disponible
+  $productImgPath = $product->cutout_image ?: $product->image;
+  $productImgUrl  = asset('storage/' . $productImgPath);
+
+  // Statut: si on a une image finale Gemini, on l'affiche, sinon on affiche l'input salon
+  $hasResult = !empty($resultImageUrl);
+@endphp
+
+<div class="sv-container">
+  <div class="sv-pill">
+    {{ $hasResult ? '✅ Visualisation IA générée' : '⏳ En attente de visualisation IA' }}
+  </div>
+
+  <div class="sv-title">
+    {{ $hasResult ? 'Résultat IA (Salon + Canapé)' : 'Résultat (Aperçu actuel)' }}
+  </div>
+
+  <div class="sv-sub">
+    @if($hasResult)
+      Voici l’image finale générée : le canapé est intégré dans la photo du salon.
+    @else
+      Pour l’instant, on affiche la photo du salon (input) + le produit sélectionné.
+      Après l’intégration Gemini, l’image finale apparaîtra ici.
+    @endif
+  </div>
+
+  <div class="sv-grid">
+    <div class="sv-card">
+      <div class="sv-card-h">
+        {{ $hasResult ? 'Image finale (résultat)' : 'Photo du salon (input)' }}
+      </div>
+      <div class="sv-card-b">
+        @if($hasResult)
+          <img class="sv-img" src="{{ $resultImageUrl }}" alt="Résultat IA">
+        @else
+          <img class="sv-img" src="{{ $roomImageUrl ?? '' }}" alt="Salon">
+        @endif
+      </div>
+    </div>
+
+    <div class="sv-card">
+      <div class="sv-card-h">Produit sélectionné</div>
+      <div class="sv-card-b">
+        <img class="sv-img" src="{{ $productImgUrl }}" alt="{{ $product->name }}">
+        <div style="margin-top:12px;font-weight:900">{{ $product->name }}</div>
+        <div style="margin-top:6px;color:#6b7280">
+          {{ number_format($product->price, 2, ',', ' ') }} DT
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sv-actions">
+    <a href="{{ route('visualiser.form', $product->id) }}" class="sv-btn sv-btn-primary">🔁 Nouvelle photo</a>
+    <a href="{{ route('produit.show', $product->id) }}" class="sv-btn sv-btn-ghost">⬅ Retour produit</a>
+  </div>
+</div>
+@endsection
+</pre>
+  </section>
+
+  <section>
+    <h2>resources/views/visualiser/form.blade.php</h2>
+    <div class="path">resources/views/visualiser/form.blade.php</div>
+    <pre>@extends('layouts.app')
+
+@section('content')
+<style>
+  .sv-container{max-width:1100px;margin:0 auto;padding:24px}
+  .sv-title{font-size:28px;font-weight:800;line-height:1.2;margin:6px 0 8px}
+  .sv-sub{color:#6b7280;margin-bottom:18px}
+  .sv-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+  @media(max-width:980px){.sv-grid{grid-template-columns:1fr}}
+  .sv-card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.06);overflow:hidden}
+  .sv-card-h{padding:14px 16px;border-bottom:1px solid #f1f5f9;font-weight:800}
+  .sv-card-b{padding:16px}
+  .sv-product{display:flex;gap:14px;align-items:flex-start}
+  .sv-product img{width:170px;height:120px;object-fit:contain;background:#f8fafc;border-radius:14px;border:1px solid #eef2f7;padding:8px}
+  .sv-badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;padding:6px 10px;border-radius:999px;background:#f1f5f9;color:#111827;font-weight:700}
+  .sv-price{font-size:22px;font-weight:900;margin-top:6px}
+  .sv-muted{color:#6b7280;font-size:13px}
+  .sv-drop{border:2px dashed #d1d5db;border-radius:16px;background:#f9fafb;padding:18px;text-align:center;transition:.15s}
+  .sv-drop.drag{border-color:#111827;background:#f3f4f6}
+  .sv-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;border-radius:14px;padding:12px 16px;font-weight:800;cursor:pointer}
+  .sv-btn-primary{background:#111827;color:#fff}
+  .sv-btn-primary:hover{opacity:.95}
+  .sv-btn-ghost{background:#fff;border:1px solid #e5e7eb;color:#111827}
+  .sv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .sv-preview{margin-top:14px}
+  .sv-preview img{width:100%;max-height:360px;object-fit:contain;border-radius:16px;border:1px solid #eef2f7;background:#fff}
+  .sv-help{margin-top:10px;font-size:13px;color:#6b7280}
+  .sv-error{margin-top:10px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px 12px;border-radius:14px;font-weight:700}
+</style>
+
+<div class="sv-container">
+  <div class="sv-badge">🎁 Démo PFE — Visualisation IA</div>
+  <div class="sv-title">Visualiser : {{ $product->name }}</div>
+  <div class="sv-sub">
+    Upload une photo de ton salon. Ensuite on générera un rendu IA (canapé intégré dans l’espace).
+  </div>
+
+  <div class="sv-grid">
+    {{-- Produit --}}
+    <div class="sv-card">
+      <div class="sv-card-h">Produit sélectionné</div>
+      <div class="sv-card-b">
+        <div class="sv-product">
+          <img
+            src="{{ asset('storage/' . $product->image) }}"
+            alt="{{ $product->name }}"
+            onerror="this.src='https://via.placeholder.com/300x200?text=Image+Produit'"
+          >
+          <div style="flex:1">
+            <div style="font-weight:900;font-size:16px;line-height:1.25">{{ $product->name }}</div>
+            <div class="sv-muted" style="margin-top:6px">
+              Catégorie: <strong>{{ $product->category->name ?? '—' }}</strong>
+            </div>
+
+            <div class="sv-price">{{ number_format($product->price, 2, ',', ' ') }} &lt;span class="sv-muted"&gt;DT&lt;/span&gt;</div>
+
+            @if(!empty($product->description))
+              <div class="sv-muted" style="margin-top:8px">
+                {{ \Illuminate\Support\Str::limit(strip_tags($product->description), 140) }}
+              </div>
+            @endif
+
+            <div class="sv-help" style="margin-top:10px">
+              ✅ Astuce: أفضل نتائج إذا صورة المنتج PNG بخلفية شفافة.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {{-- Upload --}}
+    <div class="sv-card">
+      <div class="sv-card-h">Photo du salon (espace)</div>
+      <div class="sv-card-b">
+
+        <form method="POST" action="{{ route('visualiser.upload', $product->id) }}" enctype="multipart/form-data" id="svForm">
+          @csrf
+
+          <div class="sv-drop" id="dropZone">
+            <div style="font-size:34px;line-height:1">📷</div>
+            <div style="font-weight:900;margin-top:10px">Glisse ta photo ici</div>
+            <div class="sv-muted" style="margin-top:6px">ou clique pour choisir un fichier (JPG/PNG/WebP — max 5MB)</div>
+
+            <input
+              type="file"
+              name="room_image"
+              id="roomImageInput"
+              accept="image/*"
+              required
+              style="opacity:0;position:absolute;inset:0;cursor:pointer"
+            >
+          </div>
+
+          @error('room_image')
+            <div class="sv-error">{{ $message }}</div>
+          @enderror
+
+          <div class="sv-preview" id="previewWrap" style="display:none;">
+            <div class="sv-muted" style="font-weight:800;margin-bottom:8px;">Aperçu</div>
+            <img id="previewImg" src="" alt="Aperçu salon">
+          </div>
+
+          <div class="sv-actions">
+            <button type="submit" class="sv-btn sv-btn-primary">
+              ⚡ Lancer la visualisation
+            </button>
+            <a href="{{ url()->previous() }}" class="sv-btn sv-btn-ghost">⬅ Retour produit</a>
+          </div>
+
+          <div class="sv-help">
+            نصيحة: صوّر الغرفة كاملة، وخلي الأرضية باينة (باش الـ perspective يجي صحيح).
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const input = document.getElementById('roomImageInput');
+    const previewWrap = document.getElementById('previewWrap');
+    const previewImg = document.getElementById('previewImg');
+    const dropZone = document.getElementById('dropZone');
+
+    function showPreview(file){
+      if(!file) return;
+      const url = URL.createObjectURL(file);
+      previewImg.src = url;
+      previewWrap.style.display = 'block';
+    }
+
+    input.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      showPreview(file);
+    });
+
+    // Drag & Drop UX
+    ;['dragenter','dragover'].forEach(evt=>{
+      dropZone.addEventListener(evt,(e)=>{ e.preventDefault(); e.stopPropagation(); dropZone.classList.add('drag'); });
+    });
+    ;['dragleave','drop'].forEach(evt=>{
+      dropZone.addEventListener(evt,(e)=>{ e.preventDefault(); e.stopPropagation(); dropZone.classList.remove('drag'); });
+    });
+    dropZone.addEventListener('drop', (e) => {
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if(!file) return;
+      input.files = e.dataTransfer.files;
+      showPreview(file);
+    });
+  })();
+</script>
+@endsection
+</pre>
+  </section>
+
+  <section>
+    <h2>resources/views/shop/visualize.blade.php</h2>
+    <div class="path">resources/views/shop/visualize.blade.php</div>
+    <pre>@extends('shop.layout', ['title' => 'Visualiser - ' . $product->name])
+
+@section('content')
+    <div class="muted">
+        <a href="{{ route('shop.home') }}" style="text-decoration:none;">Accueil</a>
+        → <a href="{{ route('shop.product', $product->id) }}" style="text-decoration:none;">Produit</a>
+        → Visualiser (IA)
+    </div>
+
+    <h2 style="margin:10px 0;">Visualiser : {{ $product->name }}</h2>
+    <div class="muted" style="margin-bottom:14px;">
+        Upload une photo de ton salon. L’API va créer une visualisation (statut: pending).
+    </div>
+
+    <div class="row" style="margin-top:12px;">
+        <div class="col card">
+            <div style="font-weight:800; margin-bottom:10px;">Produit sélectionné</div>
+            <img class="product-img" style="height:240px;" src="{{ $product->image ? asset('storage/'.$product->image) : '' }}" alt="">
+            <div style="margin-top:10px;">
+                <div style="font-weight:800;">{{ $product->name }}</div>
+                <div class="muted">{{ $product->category->name }}</div>
+            </div>
+        </div>
+
+        <div class="col card">
+            <div style="font-weight:800; margin-bottom:10px;">Photo du salon</div>
+
+            <form id="vizForm" enctype="multipart/form-data">
+                <input type="hidden" id="product_id" value="{{ $product->id }}">
+
+                <div style="margin-bottom:10px;">
+                    <input type="file" id="room_image" accept="image/*" required>
+                </div>
+
+                <div class="btn-row">
+                    <button class="btn btn-primary" type="submit">Lancer la visualisation</button>
+                    <a class="btn btn-ghost" href="{{ route('shop.product', $product->id) }}">Retour produit</a>
+                </div>
+            </form>
+
+            <div id="result" style="margin-top:14px;"></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('vizForm');
+        const result = document.getElementById('result');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const productId = document.getElementById('product_id').value;
+            const fileInput = document.getElementById('room_image');
+
+            if (!fileInput.files.length) {
+                result.innerHTML = "&lt;p style='color:red; font-weight:700;'&gt;Veuillez choisir une image du salon.&lt;/p&gt;";
+                return;
+            }
+
+            result.innerHTML = "&lt;p&gt;⏳ Envoi en cours...&lt;/p&gt;";
+
+            const fd = new FormData();
+            fd.append('product_id', productId);
+            fd.append('room_image', fileInput.files[0]);
+
+            try {
+                const res = await fetch('/api/visualizations', {
+                    method: 'POST',
+                    body: fd,
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok) {
+                    result.innerHTML =
+                        "&lt;p style='color:red; font-weight:700;'&gt;Erreur API&lt;/p&gt;" +
+                        "&lt;pre style='color:red; background:#fff; border:1px solid #eee; padding:12px; border-radius:12px; overflow:auto;'&gt;" +
+                        JSON.stringify(data, null, 2) +
+                        "&lt;/pre&gt;";
+                    return;
+                }
+
+                result.innerHTML = `
+                    <div class="card" style="box-shadow:none;">
+                        <p style="margin:0 0 6px;"><b>✅ Visualisation créée</b></p>
+                        <p style="margin:0;">ID: &lt;code&gt;${data.id}&lt;/code&gt;</p>
+                        <p style="margin:0;">Status: &lt;code&gt;${data.status}&lt;/code&gt;</p>
+
+                        <div style="margin-top:10px;" class="muted">
+                            Étape suivante : on va faire le Job Gemini pour générer l'image finale (output_image).
+                        </div>
+
+                        <div style="margin-top:12px;">
+                            <button class="btn btn-ghost" onclick="checkStatus(${data.id})">Vérifier le statut</button>
+                        </div>
+
+                        <div id="statusBox" style="margin-top:10px;"></div>
+                    </div>
+                `;
+            } catch (err) {
+                result.innerHTML =
+                    "&lt;p style='color:red; font-weight:700;'&gt;Erreur réseau&lt;/p&gt;" +
+                    "&lt;pre style='color:red;'&gt;" + err + "&lt;/pre&gt;";
+            }
+        });
+
+        async function checkStatus(id) {
+            const box = document.getElementById('statusBox');
+            box.innerHTML = "⏳ Récupération...";
+
+            try {
+                const res = await fetch(`/api/visualizations/${id}`, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+
+                const data = await res.json().catch(() => ({}));
+
+                if (!res.ok) {
+                    box.innerHTML =
+                        "&lt;p style='color:red; font-weight:700;'&gt;Erreur&lt;/p&gt;" +
+                        "&lt;pre style='color:red;'&gt;" + JSON.stringify(data, null, 2) + "&lt;/pre&gt;";
+                    return;
+                }
+
+                box.innerHTML = `
+                    &lt;p style="margin:0;"&gt;&lt;b&gt;Status:&lt;/b&gt; &lt;code&gt;${data.status}&lt;/code&gt;&lt;/p&gt;
+                    ${data.input_image_url ? `<p style="margin:6px 0 0;"><b>Input:</b> <a href="${data.input_image_url}" target="_blank">ouvrir</a></p>` : ''}
+                    ${data.output_image_url ? `<p style="margin:6px 0 0;"><b>Output:</b> <a href="${data.output_image_url}" target="_blank">ouvrir</a></p>` : ''}
+                `;
+            } catch (e) {
+                box.innerHTML = "&lt;p style='color:red; font-weight:700;'&gt;Erreur réseau&lt;/p&gt;";
+            }
+        }
+    </script>
+@endsection
+</pre>
+  </section>
+
+  <section>
+    <h2>resources/views/shop/product.blade.php</h2>
+    <div class="path">resources/views/shop/product.blade.php</div>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;{{ $product->name }} | Smart Visual&lt;/title&gt;
+
+  &lt;link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"&gt;
+
+  &lt;style&gt;
+    body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;background:#f9fafb;color:#111827;}
+    .navbar{background:#fff;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,.05);}
+    .logo{font-weight:700;font-size:20px;}
+    .logo span{color:#f59e0b;}
+    .nav-links a{margin-left:20px;text-decoration:none;color:#374151;font-weight:500;}
+    .nav-links a:hover{color:#f59e0b;}
+
+    .container{max-width:1300px;margin:30px auto;padding:0 20px;}
+    .breadcrumb{font-size:14px;color:#6b7280;margin-bottom:12px;}
+    .breadcrumb a{text-decoration:none;color:#6b7280;}
+    .breadcrumb a:hover{color:#f59e0b;}
+
+    .grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start;}
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr;} }
+
+    .media-card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.06);overflow:hidden;}
+    .media{
+      width:100%;
+      min-height:520px;
+      background:#f3f4f6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .media img{
+      width:100%;
+      height:520px;
+      object-fit:contain; /* مهم: باش تبان كاملة */
+      display:block;
+      background:#fff;
+    }
+
+    .info-card{background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.06);padding:22px;}
+    .badge{display:inline-block;background:#fff7ed;color:#b45309;border:1px solid #fed7aa;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;letter-spacing:.5px;}
+    h1{margin:12px 0 12px;font-size:28px;line-height:1.2;}
+    .price{font-size:34px;font-weight:800;margin:8px 0 16px;}
+    .price small{font-size:14px;color:#6b7280;font-weight:700;margin-left:6px;}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 18px;}
+    .btn{border:none;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;}
+    .btn-dark{background:#111827;color:#fff;}
+    .btn-gold{background:#d4a23a;color:#111827;}
+    .btn-outline{background:#fff;border:1px solid #e5e7eb;color:#111827;}
+
+    .qty{display:flex;align-items:center;gap:10px;border:1px solid #e5e7eb;border-radius:12px;padding:8px 10px;}
+    .qty button{width:36px;height:36px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;font-weight:800;cursor:pointer;}
+    .qty input{width:42px;border:none;text-align:center;font-weight:800;font-size:16px;outline:none;background:transparent;}
+
+    details{border-top:1px solid #e5e7eb;padding-top:12px;margin-top:12px;}
+    details summary{cursor:pointer;font-weight:800;}
+    .muted{color:#6b7280;line-height:1.7;margin-top:8px;}
+
+    ul{margin:10px 0 0 18px;color:#374151;}
+    li{margin:6px 0;}
+
+    .footer{margin-top:60px;padding:28px;text-align:center;font-size:14px;color:#6b7280;}
+  &lt;/style&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;div class="navbar"&gt;
+    &lt;div class="logo"&gt;Smart &lt;span&gt;Visual&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="nav-links"&gt;
+      &lt;a href="{{ route('shop.home') }}"&gt;Accueil&lt;/a&gt;
+      &lt;a href="/admin"&gt;Admin&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="container"&gt;
+    &lt;div class="breadcrumb"&gt;
+      &lt;a href="{{ route('shop.home') }}"&gt;Accueil&lt;/a&gt; /
+      @if(!empty($product->category?->slug))
+        &lt;a href="{{ route('shop.category', $product->category->slug) }}"&gt;{{ $product->category->name }}&lt;/a&gt; /
+      @endif
+      {{ $product->name }}
+    &lt;/div&gt;
+
+    @php
+      // ✅ أهم سطر: هذا اللي يصلّح الصورة
+      $imgUrl = null;
+
+      if (!empty($product->image)) {
+        $path = $product->image;
+
+        // إذا كان رابط جاهز (http أو يبدأ بـ /) نستعمله كما هو
+        if (\Illuminate\Support\Str::startsWith($path, ['http://','https://','/'])) {
+          $imgUrl = $path;
+        } else {
+          // إذا كان مثل: products/xxx.png -> يعطي: /storage/products/xxx.png
+          $imgUrl = \Illuminate\Support\Facades\Storage::url($path);
+        }
+      }
+    @endphp
+
+    &lt;div class="grid"&gt;
+
+      &lt;!-- IMAGE --&gt;
+      &lt;div class="media-card"&gt;
+        &lt;div class="media"&gt;
+          @if($imgUrl)
+            &lt;img src="{{ $imgUrl }}" alt="{{ $product->name }}"
+                 onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80';"&gt;
+          @else
+            &lt;img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=80" alt="Produit"&gt;
+          @endif
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;!-- INFO --&gt;
+      &lt;div class="info-card"&gt;
+        &lt;span class="badge"&gt;{{ strtoupper($product->category?->name ?? 'PRODUIT') }}&lt;/span&gt;
+
+        &lt;h1&gt;{{ $product->name }}&lt;/h1&gt;
+
+        &lt;div class="price"&gt;
+          {{ number_format((float)$product->price, 2, ',', ' ') }}
+          &lt;small&gt;DT&lt;/small&gt;
+        &lt;/div&gt;
+
+        &lt;div class="actions"&gt;
+          &lt;div class="qty"&gt;
+            &lt;button type="button" onclick="decQty()"&gt;−&lt;/button&gt;
+            &lt;input id="qty" type="text" value="1" inputmode="numeric"&gt;
+            &lt;button type="button" onclick="incQty()"&gt;+&lt;/button&gt;
+          &lt;/div&gt;
+
+          &lt;form method="POST" action="#" onsubmit="return false;"&gt;
+            &lt;button class="btn btn-dark" type="submit"&gt;Ajouter au panier&lt;/button&gt;
+          &lt;/form&gt;
+
+          &lt;a href="{{ route('visualiser.form', $product->id) }}" class="btn btn-warning"&gt;Visualiser&lt;/a&gt;
+
+        &lt;/div&gt;
+
+        &lt;details open&gt;
+          &lt;summary&gt;Descriptif produit&lt;/summary&gt;
+          &lt;div class="muted"&gt;
+            {{ $product->description ?? 'Aucune description disponible.' }}
+          &lt;/div&gt;
+        &lt;/details&gt;
+
+        &lt;!-- caractéristiques (si présente) --&gt;
+        @php
+          $chars = $product->characteristics ?? null;
+          if (is_string($chars)) {
+            $decoded = json_decode($chars, true);
+            if (json_last_error() === JSON_ERROR_NONE) $chars = $decoded;
+          }
+        @endphp
+
+        &lt;details&gt;
+          &lt;summary&gt;Caractéristiques&lt;/summary&gt;
+          &lt;div class="muted"&gt;
+            @if(is_array($chars) && count($chars))
+              &lt;ul&gt;
+                @foreach($chars as $k =&gt; $v)
+                  &lt;li&gt;&lt;b&gt;{{ $k }}&lt;/b&gt; : {{ is_array($v) ? json_encode($v) : $v }}&lt;/li&gt;
+                @endforeach
+              &lt;/ul&gt;
+            @else
+              Aucune caractéristique.
+            @endif
+          &lt;/div&gt;
+        &lt;/details&gt;
+
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="footer"&gt;© {{ date('Y') }} Smart Visual — Tous droits réservés&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    function incQty(){
+      const el = document.getElementById('qty');
+      let v = parseInt(el.value || '1', 10);
+      if (isNaN(v)) v = 1;
+      el.value = v + 1;
+    }
+    function decQty(){
+      const el = document.getElementById('qty');
+      let v = parseInt(el.value || '1', 10);
+      if (isNaN(v)) v = 1;
+      el.value = Math.max(1, v - 1);
+    }
+  &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  </section>
+
+    <section>
+    <h2>resources/views/shop/layout.blade.php</h2>
+    <div class="path">resources/views/shop/layout.blade.php</div>
+    <pre>&lt;!doctype html&gt;
+  &lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;{{ $title ?? 'Smart Visual' }}&lt;/title&gt;
+
+    &lt;style&gt;
+      :root{
+        --bg:#f5f6f8;
+        --card:#ffffff;
+        --text:#101114;
+        --muted:#6b7280;
+        --line:#e8eaef;
+        --brand:#e60023; /* rouge style retail */
+        --brand2:#111827;
+        --radius:18px;
+        --shadow: 0 18px 45px rgba(16,17,20,.08);
+      }
+
+      *{box-sizing:border-box}
+      body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);}
+      a{color:inherit}
+
+      /* Top promo bar */
+      .promo-bar{
+        background:var(--brand);
+        color:#fff;
+        font-weight:700;
+        text-align:center;
+        padding:10px 12px;
+        font-size:13px;
+      }
+
+      /* Header */
+      .header{
+        background:#fff;
+        border-bottom:1px solid var(--line);
+      }
+      .header-inner{
+        max-width:1180px;
+        margin:0 auto;
+        padding:14px 18px;
+        display:flex;
+        align-items:center;
+        gap:14px;
+      }
+      .logo{
+        display:flex; align-items:center; gap:10px;
+        font-weight:900; letter-spacing:.2px;
+        font-size:18px;
+      }
+      .logo-badge{
+        width:34px;height:34px;border-radius:12px;
+        background:linear-gradient(135deg, var(--brand), #ff7a00);
+        display:grid;place-items:center;
+        color:#fff;font-weight:900;
+      }
+      .search{
+        flex:1;
+        display:flex;
+        gap:10px;
+        align-items:center;
+        background:#f3f4f6;
+        border:1px solid #eee;
+        padding:10px 12px;
+        border-radius:999px;
+      }
+      .search input{
+        border:none; outline:none; background:transparent;
+        width:100%;
+        font-size:14px;
+      }
+      .nav-actions{
+        display:flex; gap:10px; align-items:center;
+      }
+      .btn{
+        display:inline-flex;
+        align-items:center;
+        gap:8px;
+        padding:10px 14px;
+        border-radius:999px;
+        border:1px solid var(--line);
+        background:#fff;
+        text-decoration:none;
+        font-weight:800;
+        font-size:13px;
+      }
+      .btn-primary{
+        background:var(--brand2);
+        color:#fff;
+        border-color:var(--brand2);
+      }
+
+      /* Layout container */
+      .container{
+        max-width:1180px;
+        margin:18px auto;
+        padding:0 18px;
+      }
+
+      /* Helpers */
+      .grid{display:grid; gap:14px;}
+      .grid-4{grid-template-columns:repeat(4, 1fr);} 
+      .grid-3{grid-template-columns:repeat(3, 1fr);} 
+      .grid-2{grid-template-columns:repeat(2, 1fr);} 
+
+      .card{
+        background:var(--card);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .card-pad{padding:16px;}
+      .muted{color:var(--muted); font-size:13px;}
+
+      /* Hero */
+      .hero{
+        display:grid;
+        grid-template-columns: 1.35fr .65fr;
+        gap:14px;
+      }
+      @media (max-width: 1000px){ .hero{grid-template-columns:1fr} }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+
+  &lt;div class="promo-bar"&gt;
+    🎁 Démo PFE — Visualisation IA pour e-commerce (Canapé & Lunettes)
+  &lt;/div&gt;
+
+  &lt;div class="header"&gt;
+    &lt;div class="header-inner"&gt;
+      &lt;div class="logo"&gt;
+        &lt;div class="logo-badge"&gt;SV&lt;/div&gt;
+        Smart Visual
+      &lt;/div&gt;
+
+      &lt;div class="search"&gt;
+        🔎 &lt;input placeholder="Rechercher un produit..." disabled&gt;
+      &lt;/div&gt;
+
+      &lt;div class="nav-actions"&gt;
+        &lt;a class="btn" href="{{ route('shop.home') }}"&gt;Accueil&lt;/a&gt;
+        &lt;a class="btn btn-primary" href="/admin" target="_blank"&gt;Admin&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="container"&gt;
+    @yield('content')
+    &lt;div class="footer"&gt;© {{ date('Y') }} Smart Visual — Prototype PFE&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;/body&gt;
+  &lt;/html&gt;
+  </pre>
+    </section>
+
+    <section>
+    <h2>resources/views/shop/home.blade.php</h2>
+    <div class="path">resources/views/shop/home.blade.php</div>
+    <pre>&lt;!DOCTYPE html&gt;
+  &lt;html lang="fr"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Smart Visual — Visualisation IA&lt;/title&gt;
+
+    &lt;link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"&gt;
+
+    &lt;style&gt;
+      :root{
+        --bg:#faf9f6;
+        --card:#ffffff;
+        --navy:#0a1628;
+        --navy2:#112240;
+        --gold:#c9993a;
+        --gold2:#e8b95a;
+        --muted:#7b859a;
+        --line:rgba(10,22,40,.10);
+        --soft:rgba(10,22,40,.06);
+        --radius:18px;
+        --shadow:0 12px 40px rgba(10,22,40,.10);
+        --shadow2:0 18px 60px rgba(10,22,40,.14);
+        --fd:'Clash Display',sans-serif;
+        --fb:'Plus Jakarta Sans',sans-serif;
+      }
+
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{font-family:var(--fb);background:var(--bg);color:var(--navy);line-height:1.6}
+      a{text-decoration:none;color:inherit}
+      img{display:block;max-width:100%}
+
+      /* topbar */
+      .topbar{
+        background:var(--navy);
+        color:rgba(255,255,255,.75);
+        font-size:.78rem;
+        letter-spacing:.06em;
+        padding:10px 18px;
+        display:flex;
+        justify-content:center;
+        gap:22px;
+        flex-wrap:wrap;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+
+  &lt;div class="topbar"&gt;
+    &lt;span&gt;🇹🇳 Livraison dans toute la Tunisie&lt;/span&gt;
+    &lt;span&gt;🤖 Visualisation IA en temps réel&lt;/span&gt;
+    &lt;span&gt;🔒 Paiement sécurisé&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;header class="navbar"&gt;
+    &lt;div class="nav-inner"&gt;
+      &lt;a class="brand" href="{{ route('shop.home') }}"&gt;
+        &lt;div class="logo"&gt;SV&lt;/div&gt;
+        &lt;div class="brand-title"&gt;Smart &lt;b&gt;Visual&lt;/b&gt;&lt;/div&gt;
+      &lt;/a&gt;
+
+      &lt;div class="search"&gt;
+        &lt;span class="ico"&gt;🔎&lt;/span&gt;
+        &lt;input type="text" placeholder="Rechercher un produit..." /&gt;
+      &lt;/div&gt;
+
+      &lt;nav class="nav-links"&gt;
+        &lt;a href="{{ route('shop.home') }}"&gt;Accueil&lt;/a&gt;
+        &lt;a href="#catalogue"&gt;Catalogue&lt;/a&gt;
+        &lt;a href="#how"&gt;Visu IA&lt;/a&gt;
+      &lt;/nav&gt;
+
+      &lt;div class="nav-actions"&gt;
+        &lt;a class="btn btn-primary" href="#how"&gt;🤖 Essayer l'IA&lt;/a&gt;
+        &lt;a class="icon-btn" href="/admin" title="Admin"&gt;👤&lt;/a&gt;
+        &lt;button class="icon-btn" type="button" title="Panier (demo)"&gt;🛒&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main class="wrap"&gt;
+    &lt;section class="hero"&gt;
+      &lt;div class="hero-main"&gt;
+        &lt;div class="hero-content"&gt;
+          &lt;div class="badge"&gt;✨ Smart Visual — Visualisation IA&lt;/div&gt;
+
+          &lt;h1&gt;
+            Visualisez vos produits &lt;br&gt;
+            &lt;b&gt;directement chez vous&lt;/b&gt;
+          &lt;/h1&gt;
+
+          &lt;p&gt;
+            Prenez une photo de votre espace (salon, chambre…) ou un selfie, choisissez un produit
+            du catalogue, puis lancez la visualisation IA pour obtenir un rendu réaliste.
+          &lt;/p&gt;
+
+          &lt;div class="chips"&gt;
+            &lt;div class="chip"&gt;📸 Upload photo&lt;/div&gt;
+            &lt;div class="chip"&gt;🛋️ Choix produit&lt;/div&gt;
+            &lt;div class="chip"&gt;⚡ Résultat rapide&lt;/div&gt;
+            &lt;div class="chip"&gt;✨ Rendu réaliste&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class="strip" id="how"&gt;
+      &lt;div class="strip-inner"&gt;
+        &lt;div class="strip-left"&gt;
+          &lt;div class="strip-ico"&gt;🤖&lt;/div&gt;
+          &lt;div&gt;
+            &lt;h3&gt;Visualisation IA — Comment ça marche ?&lt;/h3&gt;
+            &lt;small&gt;3 étapes simples pour voir le produit dans votre espace&lt;/small&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="steps"&gt;
+          &lt;div class="step"&gt;1) 📸 Upload photo&lt;/div&gt;
+          &lt;div class="step"&gt;2) 🧩 Choix produit&lt;/div&gt;
+          &lt;div class="step"&gt;3) ✨ Rendu IA&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;a class="btn btn-primary" href="#catalogue"&gt;🚀 Voir le catalogue&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+  &lt;/main&gt;
+
+  &lt;/body&gt;
+  &lt;/html&gt;
+  </pre>
+    </section>
+
+  <section>
+    <h2>resources/views/shop/category.blade.php</h2>
+    <div class="path">resources/views/shop/category.blade.php</div>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+<meta charset="UTF-8"&gt;
+<meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+<title&gt;{{ $category->name }} | Smart Visual&lt;/title&gt;
+
+&lt;link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"&gt;
+
+&lt;style&gt;
+:root{
+  --navy:#0a1628;
+  --navy2:#112240;
+  --gold:#c9993a;
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --line:rgba(10,22,40,.10);
+  --shadow:0 10px 30px rgba(0,0,0,.06);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:#111827;}
+a{text-decoration:none;color:inherit}
+
+.navbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);} 
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:14px;}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;} 
+.brand .mark{width:38px;height:38px;border-radius:12px;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:900}
+.container{max-width:1280px;margin:26px auto;padding:0 18px;}
+.breadcrumb{font-size:13px;color:var(--muted);margin-bottom:10px;}
+.head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;}
+.title{font-size:34px;margin:0;font-weight:900;letter-spacing:-.02em;} 
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;}
+.card{background:var(--card);border:1px solid rgba(10,22,40,.06);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.2s ease;} 
+.imgwrap{height:210px;background:#eef1f6;display:flex;align-items:center;justify-content:center;overflow:hidden;} 
+.content{padding:16px;} 
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.btn{border:none;cursor:pointer;padding:10px 12px;border-radius:12px;font-weight:900;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
+.empty{padding:60px 0;text-align:center;color:var(--muted);} 
+.footer{margin:40px 0 20px;text-align:center;color:var(--muted);font-size:13px}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div class="navbar"&gt;
+  &lt;div class="nav-inner"&gt;
+    &lt;a class="brand" href="{{ route('shop.home') }}"&gt;
+      &lt;div class="mark"&gt;SV&lt;/div&gt;
+      Smart &lt;span&gt;Visual&lt;/span&gt;
+    &lt;/a&gt;
+
+    &lt;div class="nav-right"&gt;
+      &lt;a class="nav-btn" href="{{ route('shop.home') }}"&gt;Accueil&lt;/a&gt;
+      &lt;a class="nav-btn" href="/admin"&gt;Admin&lt;/a&gt;
+      &lt;button class="cart-pill" onclick="openCart()"&gt;
+        🛒 Panier &lt;span class="badge" id="cartCount"&gt;0&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="container"&gt;
+
+  &lt;div class="breadcrumb"&gt;
+    &lt;a href="{{ route('shop.home') }}"&gt;Accueil&lt;/a&gt; / {{ $category->name }}
+  &lt;/div&gt;
+
+  &lt;div class="head-row"&gt;
+    &lt;div&gt;
+      &lt;h1 class="title"&gt;{{ $category->name }}&lt;/h1&gt;
+      &lt;div class="sub"&gt;Tous les produits ajoutés par l’admin dans cette catégorie.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  @if($products->count() &gt; 0)
+    &lt;div class="grid"&gt;
+      @foreach($products as $product)
+        @php
+          $img = $product->image
+              ? asset('storage/'.$product->image)
+              : 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80';
+        @endphp
+
+        &lt;div class="card"&gt;
+          &lt;div class="imgwrap"&gt;
+            &lt;img src="{{ $img }}" alt="{{ $product->name }}"&gt;
+          &lt;/div&gt;
+
+          &lt;div class="content"&gt;
+            &lt;div class="tag"&gt;{{ $category->name }}&lt;/div&gt;
+            &lt;div class="name"&gt;{{ $product->name }}&lt;/div&gt;
+
+            &lt;div class="price-row"&gt;
+              &lt;div class="price"&gt;
+                {{ number_format((float)$product->price, 2, ',', ' ') }} &lt;small&gt;DT&lt;/small&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class="btnrow"&gt;
+              &lt;a class="btn btn-dark" href="{{ route('shop.product', $product->id) }}"&gt;👁️ Voir&lt;/a&gt;
+              &lt;a class="btn btn-gold" href="{{ route('shop.visualize', $product->id) }}"&gt;✨ Visualiser&lt;/a&gt;
+              &lt;button class="btn btn-ghost"
+                onclick="addToCart({
+                  id: {{ (int)$product->id }},
+                  name: @js($product->name),
+                  price: {{ (float)$product->price }},
+                  image: @js($img)
+                })"&gt;
+                ➕ Ajouter au panier
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      @endforeach
+    &lt;/div&gt;
+  @else
+    &lt;div class="empty"&gt;Aucun produit disponible dans cette catégorie.&lt;/div&gt;
+  @endif
+
+  &lt;div class="footer"&gt;© {{ date('Y') }} Smart Visual — Tous droits réservés.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const KEY = 'sv_cart_v1';
+  let cart = JSON.parse(localStorage.getItem(KEY) || '[]');
+  function saveCart(){ localStorage.setItem(KEY, JSON.stringify(cart)); renderCart(); }
+  function formatDT(n){ return (Number(n).toFixed(2)).replace('.', ',') + ' DT'; }
+  function addToCart(p){ const found = cart.find(x =&gt; x.id === p.id); if(found) found.qty += 1; else cart.push({ ...p, qty: 1 }); saveCart(); openCart(); }
+  function qty(id, delta){ const item = cart.find(x =&gt; x.id === id); if(!item) return; item.qty += delta; if(item.qty <= 0) cart = cart.filter(x =&gt; x.id !== id); saveCart(); }
+  function openCart(){ document.getElementById('overlay').classList.add('open'); document.getElementById('drawer').classList.add('open'); }
+  function closeCart(){ document.getElementById('overlay').classList.remove('open'); document.getElementById('drawer').classList.remove('open'); }
+  function renderCart(){ const count = cart.reduce((s,i)=>s+i.qty,0); document.getElementById('cartCount').textContent = count; const total = cart.reduce((s,i)=>s+(i.price*i.qty),0); document.getElementById('cartTotal').textContent = formatDT(total); const box = document.getElementById('cartItems'); if(cart.length === 0){ box.innerHTML = '<div style="color:#6b7280;padding:18px;">Votre panier est vide.</div>'; return; } box.innerHTML = cart.map(i => `
+      <div class="item">
+        <div class="thumb"><img src="${i.image}" alt=""></div>
+        <div style="flex:1;min-width:0">
+          <div class="it-title">${i.name}</div>
+          <div class="it-price">${formatDT(i.price)} × ${i.qty}</div>
+          <div class="qty">
+            <button class="qbtn" onclick="qty(${i.id},-1)">−</button>
+            <strong>${i.qty}</strong>
+            <button class="qbtn" onclick="qty(${i.id},1)">+</button>
+          </div>
+        </div>
+      </div>
+    `).join(''); }
+  renderCart();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+  </section>
+
+  <p style="margin-top:20px;color:#334155">Fichiers enregistrés sur le disque&nbsp;: <strong>all_views.html</strong></p>
+</body>
+</html>
